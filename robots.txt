@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://viwar000.github.io/contractor-profiles/sitemap.xml

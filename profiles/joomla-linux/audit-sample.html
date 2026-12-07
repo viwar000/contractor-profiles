@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample technical audit — Joomla site and VPS | Vladimir</title>
+<meta name="description" content="An anonymized sample of the free technical audit: Joomla 5 site on a managed VPS, eight findings, priorities, effort and cost.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#f7f5ef">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="doc">
+
+<header class="doc-header">
+  <div class="wrap">
+    <a class="doc-back" href="index.html">← Vladimir · Joomla &amp; Linux/VPS</a>
+    <nav class="lang" aria-label="Language">
+      <a href="audit-sample.html" lang="en" hreflang="en" aria-current="page">EN</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="audit-sample-ru.html" lang="ru" hreflang="ru">RU</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc-body">
+  <div class="doc-sheet">
+
+    <span class="doc-stamp">Sample · anonymized</span>
+    <h1 class="doc-title">Technical audit: Joomla site and VPS</h1>
+    <p class="doc-sub">What this document is: the same audit every new client gets, produced for a typical Joomla 5 installation. Client details removed; numbers, versions and prices left as they were.</p>
+
+    <dl class="doc-meta">
+      <div><dt>Client</dt><dd>Name removed</dd></div>
+      <div><dt>Site</dt><dd>38 pages, 24 extensions</dd></div>
+      <div><dt>Server</dt><dd>Managed VPS, 4 vCPU / 8 GB</dd></div>
+      <div><dt>Audit date</dt><dd>October 2026</dd></div>
+      <div><dt>Scope</dt><dd>Read-only review, no changes made</dd></div>
+      <div><dt>Prepared by</dt><dd>Vladimir, UTC+3</dd></div>
+    </dl>
+
+    <section class="doc-section">
+      <h2>Summary</h2>
+      <p>The site works. Three things would hurt if they broke this month: the PHP branch is two months from the end of security support, the backup has never been restored, and two administrators who left still have Super User access.</p>
+      <p>The Joomla version itself is not on fire — 5.4 still receives security fixes until October 2027 — but regular bug fixes stopped on 13 October 2026. The migration to Joomla 6 is decided by the extensions, not by the core, so the extension inventory comes first.</p>
+      <p>Nothing here requires an emergency. All of it is cheap now and expensive later.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Findings</h2>
+
+      <article class="finding high">
+        <div class="finding-head">
+          <span class="finding-num">01</span>
+          <span class="severity high">High</span>
+          <span class="finding-area">Platform</span>
+        </div>
+        <dl>
+          <div><dt>Finding</dt><dd>Joomla 5.4.x. Regular bug fixes ended 13 October 2026; the branch is security-only until 12 October 2027.</dd></div>
+          <div><dt>Why it matters</dt><dd>Non-security bugs and compatibility problems with newer PHP or extension releases stay broken. Joomla 6 is the current series and the one to move to.</dd></div>
+          <div><dt>Fix</dt><dd>Plan the 6.0 migration after the extension inventory (finding 04). Staging copy first, production in a maintenance window with a verified rollback.</dd></div>
+          <div><dt>Effort</dt><dd>6–8 hours</dd></div>
+        </dl>
+      </article>
+
+      <article class="finding high">
+        <div class="finding-head">
+          <span class="finding-num">02</span>
+          <span class="severity high">High</span>
+          <span class="finding-area">PHP</span>
+        </div>
+        <dl>
+          <div><dt>Finding</dt><dd>PHP 8.2. Security support ends on 31 December 2026.</dd></div>
+          <div><dt>Why it matters</dt><dd>Two months of patches left, then none. Joomla 6 runs on a newer branch, so this upgrade has to happen before or with the migration.</dd></div>
+          <div><dt>Fix</dt><dd>Test PHP 8.3 on staging with the template and all 24 extensions, fix what breaks, then switch production. Keep 8.2 available for a one-command rollback.</dd></div>
+          <div><dt>Effort</dt><dd>2–3 hours</dd></div>
+        </dl>
+      </article>
+
+      <article class="finding high">
+        <div class="finding-head">
+          <span class="finding-num">03</span>
+          <span class="severity high">High</span>
+          <span class="finding-area">Backups</span>
+        </div>
+        <dl>
+          <div><dt>Finding</dt><dd>Nightly database dump to the same disk as the site. The last restore was never tested.</dd></div>
+          <div><dt>Why it matters</dt><dd>A disk failure, a bad update or ransomware takes the site and its backup together. An untested backup is a hypothesis, not a backup.</dd></div>
+          <div><dt>Fix</dt><dd>Encrypted offsite copy of files and database, 30-day retention, one restore test now and one per quarter. Restore procedure written down in two pages.</dd></div>
+          <div><dt>Effort</dt><dd>2 hours</dd></div>
+        </dl>
+      </article>
+
+      <article class="finding medium">
+        <div class="finding-head">
+          <span class="finding-num">04</span>
+          <span class="severity medium">Medium</span>
+          <span class="finding-area">Extensions</span>
+        </div>
+        <dl>
+          <div><dt>Finding</dt><dd>Two of 24 extensions have no release for Joomla 6; one was last updated in 2023.</dd></div>
+          <div><dt>Why it matters</dt><dd>These set the migration date. An abandoned extension is end-of-life software running inside a supported site, and no core update fixes it.</dd></div>
+          <div><dt>Fix</dt><dd>Replace or drop both before the core migration; shortlist maintained alternatives and test them on staging.</dd></div>
+          <div><dt>Effort</dt><dd>3 hours</dd></div>
+        </dl>
+      </article>
+
+      <article class="finding medium">
+        <div class="finding-head">
+          <span class="finding-num">05</span>
+          <span class="severity medium">Medium</span>
+          <span class="finding-area">Access</span>
+        </div>
+        <dl>
+          <div><dt>Finding</dt><dd>Two Super User accounts belong to contractors who left in 2024. Two-factor is off for both, and for one active administrator.</dd></div>
+          <div><dt>Why it matters</dt><dd>Old credentials are the most common way in, and a login from a former contractor would not be noticed by anyone.</dd></div>
+          <div><dt>Fix</dt><dd>Disable the two accounts, enforce two-factor for every remaining administrator, review the full Super User list with the client.</dd></div>
+          <div><dt>Effort</dt><dd>1 hour</dd></div>
+        </dl>
+      </article>
+
+      <article class="finding medium">
+        <div class="finding-head">
+          <span class="finding-num">06</span>
+          <span class="severity medium">Medium</span>
+          <span class="finding-area">TLS</span>
+        </div>
+        <dl>
+          <div><dt>Finding</dt><dd>Certificate renewal is manual; the current certificate expires in 23 days.</dd></div>
+          <div><dt>Why it matters</dt><dd>A missed renewal shows a browser warning to every visitor. On a shop, that is a measurable loss of orders for a fixable reason.</dd></div>
+          <div><dt>Fix</dt><dd>Automate renewal with certbot or acme.sh, reload the web server on success, and add an expiry check to monitoring.</dd></div>
+          <div><dt>Effort</dt><dd>1 hour</dd></div>
+        </dl>
+      </article>
+
+      <article class="finding low">
+        <div class="finding-head">
+          <span class="finding-num">07</span>
+          <span class="severity low">Low</span>
+          <span class="finding-area">Server</span>
+        </div>
+        <dl>
+          <div><dt>Finding</dt><dd>Ubuntu 22.04, 11 pending security updates, reboot pending for 41 days.</dd></div>
+          <div><dt>Why it matters</dt><dd>Kernel patches are downloaded but not active until the reboot. The server is running the old kernel while the package list says otherwise.</dd></div>
+          <div><dt>Fix</dt><dd>Patch window, reboot, then verify nginx, PHP-FPM, the database and cron. Five minutes of checks instead of a Monday surprise.</dd></div>
+          <div><dt>Effort</dt><dd>1–2 hours</dd></div>
+        </dl>
+      </article>
+
+      <article class="finding low">
+        <div class="finding-head">
+          <span class="finding-num">08</span>
+          <span class="severity low">Low</span>
+          <span class="finding-area">Monitoring</span>
+        </div>
+        <dl>
+          <div><dt>Finding</dt><dd>Uptime check only. No alerts on disk space, memory, PHP-FPM workers or certificate expiry.</dd></div>
+          <div><dt>Why it matters</dt><dd>The first sign of a full disk is a 500 error for the client. By then the conversation is about downtime, not about a 20-line alert rule.</dd></div>
+          <div><dt>Fix</dt><dd>Add disk, memory, PHP-FPM, TLS and backup-age checks, with one alert channel that a human actually reads.</dd></div>
+          <div><dt>Effort</dt><dd>2 hours</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="doc-section page-break">
+      <h2>What I would do, in order</h2>
+      <ul class="prio">
+        <li><span>This week</span>Findings 03, 05, 06. A tested backup, no ghost administrators, a certificate that renews itself. None of it depends on the migration.</li>
+        <li><span>This month</span>Findings 01, 02, 04, together and in that order. The migration date is set by the two extensions, not by the core.</li>
+        <li><span>Next quarter</span>Findings 07, 08. Patching and monitoring, folded into the monthly routine rather than a project.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Cost</h2>
+      <div class="cost-box">
+        <p><span>Findings 03, 05, 06 — this week</span><strong>€150 fixed</strong></p>
+        <p><span>Findings 01, 02, 04 — migration included</span><strong>€420 fixed</strong></p>
+        <p><span>Findings 07, 08 — monthly block, 8 hours</span><strong>€300 / month</strong></p>
+        <p><span>The audit itself</span><strong>Free</strong></p>
+      </div>
+      <p>Prices before tax, invoiced in euro or paid in USDT. The migration is quoted as one fixed number: if it takes longer than estimated, that is my problem, not a change order.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>What this audit is not</h2>
+      <p>It is not a content or SEO review, a design critique, an analytics check or a legal and GDPR opinion. It does not cover third-party integrations, payment providers or the client's marketing stack. It is a technical review of the site and the server it runs on, done by reading configuration and logs — no changes were made, nothing was installed.</p>
+    </section>
+
+    <div class="doc-foot">
+      <span>Sample document · anonymized · prepared 30 October 2026</span>
+      <span>Vladimir — Joomla &amp; Linux/VPS · webmaster@yarko-pro.ru</span>
+    </div>
+
+  </div>
+
+  <div class="doc-actions no-print">
+    <a class="btn" href="assets/audit-sample.pdf">Download this as PDF <span class="arrow" aria-hidden="true">↓</span></a>
+    <a class="btn btn-ghost" href="mailto:webmaster@yarko-pro.ru?subject=Free%20audit%20request&amp;body=Site%3A%20%0D%0AWhat%27s%20wrong%3A%20%0D%0AWhat%20you%27ve%20tried%3A%20%0D%0AName%3A%20">Request an audit for your site</a>
+  </div>
+</main>
+
+<footer class="site-footer no-print">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span>Vladimir — Joomla &amp; Linux/VPS · UTC+3</span>
+      <span><a href="index.html">Landing page</a> · <a href="mailto:webmaster@yarko-pro.ru">webmaster@yarko-pro.ru</a></span>
+      <span>© 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

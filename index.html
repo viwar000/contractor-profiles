@@ -1,12 +1,32 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Профили субподрядчиков</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Профили субподрядчиков</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         max-width: 720px; margin: 4rem auto; padding: 0 1.25rem; line-height: 1.6; }
+  h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+  p.lead { opacity: .7; margin-top: 0; }
+  ul { list-style: none; padding: 0; margin: 2rem 0 0; }
+  li + li { margin-top: .75rem; }
+  li a { display: block; padding: 1rem 1.25rem; border: 1px solid #8884;
+         border-radius: 12px; text-decoration: none; color: inherit; }
+  li a:hover, li a:focus-visible { border-color: #888; }
+  .t { font-weight: 600; }
+  .d { opacity: .7; font-size: .95rem; }
+</style>
 </head>
 <body>
-    <h1>Профили субподрядчиков</h1>
-    <p>Каталог специалистов и подрядных организаций.</p>
+<h1>Профили субподрядчиков</h1>
+<p class="lead">Каталог специалистов и подрядных организаций.</p>
+<ul>
+  <li><a href="profiles/joomla-linux/">
+    <span class="t">Joomla, Linux/VPS, серверная инфраструктура</span><br>
+    <span class="d">Субподряд для веб-студий и агентств: обслуживание Joomla, серверы, миграции, разовые работы.</span>
+  </a></li>
+</ul>
 </body>
 </html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Образец технического аудита — сайт на Joomla и VPS | Владимир</title>
+<meta name="description" content="Обезличенный образец бесплатного технического аудита: сайт на Joomla 5 на управляемом VPS, восемь находок, приоритеты, трудозатраты и стоимость.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#f7f5ef">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="doc">
+
+<header class="doc-header">
+  <div class="wrap">
+    <a class="doc-back" href="ru.html">← Владимир · Joomla и Linux/VPS</a>
+    <nav class="lang" aria-label="Язык">
+      <a href="audit-sample.html" lang="en" hreflang="en">EN</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="audit-sample-ru.html" lang="ru" hreflang="ru" aria-current="page">RU</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc-body">
+  <div class="doc-sheet">
+
+    <span class="doc-stamp">Образец · обезличен</span>
+    <h1 class="doc-title">Технический аудит: сайт на Joomla и VPS</h1>
+    <p class="doc-sub">Что это за документ: такой же аудит получает каждый новый клиент. Сделан для типичной установки Joomla 5. Данные клиента убраны; версии, цифры и цены оставлены как были.</p>
+
+    <dl class="doc-meta">
+      <div><dt>Клиент</dt><dd>Имя убрано</dd></div>
+      <div><dt>Сайт</dt><dd>38 страниц, 24 расширения</dd></div>
+      <div><dt>Сервер</dt><dd>Управляемый VPS, 4 vCPU / 8 ГБ</dd></div>
+      <div><dt>Дата аудита</dt><dd>Октябрь 2026</dd></div>
+      <div><dt>Объём</dt><dd>Только чтение, изменений не вносил</dd></div>
+      <div><dt>Подготовил</dt><dd>Владимир, UTC+3</dd></div>
+    </dl>
+
+    <section class="doc-section">
+      <h2>Кратко</h2>
+      <p>Сайт работает. Три вещи ударят, если сломаются в этом месяце: ветка PHP в двух месяцах от конца поддержки безопасности, бэкап ни разу не восстанавливали, а два администратора, которые ушли, до сих пор имеют права Super User.</p>
+      <p>Сама версия Joomla не горит — 5.4 получает security-фиксы до октября 2027 — но обычные багфиксы закончились 13 октября 2026. Переход на Joomla 6 определяется расширениями, а не ядром, поэтому сначала инвентаризация расширений.</p>
+      <p>Ничего из этого не требует аварийного режима. Всё дёшево сейчас и дорого потом.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Находки</h2>
+
+      <article class="finding high">
+        <div class="finding-head">
+          <span class="finding-num">01</span>
+          <span class="severity high">Высокий</span>
+          <span class="finding-area">Платформа</span>
+        </div>
+        <dl>
+          <div><dt>Находка</dt><dd>Joomla 5.4.x. Обычные багфиксы закончились 13 октября 2026; ветка получает только security-фиксы до 12 октября 2027.</dd></div>
+          <div><dt>Почему важно</dt><dd>Не-security баги и проблемы совместимости с новым PHP или обновлениями расширений останутся сломанными. Joomla 6 — текущая ветка и та, на которую надо переходить.</dd></div>
+          <div><dt>Решение</dt><dd>Планировать миграцию на 6.0 после инвентаризации расширений (находка 04). Сначала копия на staging, потом продакшен в окно обслуживания с проверенным откатом.</dd></div>
+          <div><dt>Трудозатраты</dt><dd>6–8 часов</dd></div>
+        </dl>
+      </article>
+
+      <article class="finding high">
+        <div class="finding-head">
+          <span class="finding-num">02</span>
+          <span class="severity high">Высокий</span>
+          <span class="finding-area">PHP</span>
+        </div>
+        <dl>
+          <div><dt>Находка</dt><dd>PHP 8.2. Поддержка безопасности заканчивается 31 декабря 2026.</dd></div>
+          <div><dt>Почему важно</dt><dd>Осталось два месяца патчей, потом ноль. Joomla 6 работает на более новой ветке, так что обновление должно случиться до миграции или вместе с ней.</dd></div>
+          <div><dt>Решение</dt><dd>Проверить PHP 8.3 на staging с шаблоном и всеми 24 расширениями, починить, что сломается, затем переключить продакшен. 8.2 оставить для отката одной командой.</dd></div>
+          <div><dt>Трудозатраты</dt><dd>2–3 часа</dd></div>
+        </dl>
+      </article>
+
+      <article class="finding high">
+        <div class="finding-head">
+          <span class="finding-num">03</span>
+          <span class="severity high">Высокий</span>
+          <span class="finding-area">Бэкапы</span>
+        </div>
+        <dl>
+          <div><dt>Находка</dt><dd>Ночной дамп базы на тот же диск, где лежит сайт. Восстановление ни разу не проверяли.</dd></div>
+          <div><dt>Почему важно</dt><dd>Отказ диска, неудачное обновление или шифровальщик забирают сайт и бэкап вместе. Непроверенный бэкап — это гипотеза, а не бэкап.</dd></div>
+          <div><dt>Решение</dt><dd>Зашифрованная копия вне сервера: файлы и база, хранение 30 дней, одно тестовое восстановление сейчас и одно в квартал. Процедура восстановления на двух страницах.</dd></div>
+          <div><dt>Трудозатраты</dt><dd>2 часа</dd></div>
+        </dl>
+      </article>
+
+      <article class="finding medium">
+        <div class="finding-head">
+          <span class="finding-num">04</span>
+          <span class="severity medium">Средний</span>
+          <span class="finding-area">Расширения</span>
+        </div>
+        <dl>
+          <div><dt>Находка</dt><dd>У двух из 24 расширений нет релиза под Joomla 6; одно последний раз обновлялось в 2023-м.</dd></div>
+          <div><dt>Почему важно</dt><dd>Они и задают дату миграции. Заброшенное расширение — это софт с закончившейся поддержкой внутри поддерживаемого сайта, и обновление ядра его не чинит.</dd></div>
+          <div><dt>Решение</dt><dd>Заменить или убрать оба до миграции ядра; подобрать поддерживаемые альтернативы и протестировать на staging.</dd></div>
+          <div><dt>Трудозатраты</dt><dd>3 часа</dd></div>
+        </dl>
+      </article>
+
+      <article class="finding medium">
+        <div class="finding-head">
+          <span class="finding-num">05</span>
+          <span class="severity medium">Средний</span>
+          <span class="finding-area">Доступы</span>
+        </div>
+        <dl>
+          <div><dt>Находка</dt><dd>Два аккаунта Super User принадлежат подрядчикам, которые ушли в 2024-м. Двухфакторка выключена у обоих и у одного действующего администратора.</dd></div>
+          <div><dt>Почему важно</dt><dd>Старые учётки — самый частый способ войти, и вход бывшего подрядчика никто не заметит.</dd></div>
+          <div><dt>Решение</dt><dd>Отключить два аккаунта, включить двухфакторку всем оставшимся администраторам, пересмотреть список Super User вместе с клиентом.</dd></div>
+          <div><dt>Трудозатраты</dt><dd>1 час</dd></div>
+        </dl>
+      </article>
+
+      <article class="finding medium">
+        <div class="finding-head">
+          <span class="finding-num">06</span>
+          <span class="severity medium">Средний</span>
+          <span class="finding-area">TLS</span>
+        </div>
+        <dl>
+          <div><dt>Находка</dt><dd>Продление сертификата вручную; текущий истекает через 23 дня.</dd></div>
+          <div><dt>Почему важно</dt><dd>Пропущенное продление показывает предупреждение браузера каждому посетителю. Для магазина это измеримая потеря заказов по исправимой причине.</dd></div>
+          <div><dt>Решение</dt><dd>Автоматизировать продление через certbot или acme.sh, перезагружать веб-сервер при успехе, добавить проверку срока в мониторинг.</dd></div>
+          <div><dt>Трудозатраты</dt><dd>1 час</dd></div>
+        </dl>
+      </article>
+
+      <article class="finding low">
+        <div class="finding-head">
+          <span class="finding-num">07</span>
+          <span class="severity low">Низкий</span>
+          <span class="finding-area">Сервер</span>
+        </div>
+        <dl>
+          <div><dt>Находка</dt><dd>Ubuntu 22.04, 11 ожидающих security-обновлений, перезагрузка ждёт 41 день.</dd></div>
+          <div><dt>Почему важно</dt><dd>Патчи ядра скачаны, но не активны до перезагрузки. Сервер работает на старом ядре, хотя список пакетов говорит обратное.</dd></div>
+          <div><dt>Решение</dt><dd>Окно обслуживания, перезагрузка, затем проверка nginx, PHP-FPM, базы и cron. Пять минут проверок вместо сюрприза в понедельник.</dd></div>
+          <div><dt>Трудозатраты</dt><dd>1–2 часа</dd></div>
+        </dl>
+      </article>
+
+      <article class="finding low">
+        <div class="finding-head">
+          <span class="finding-num">08</span>
+          <span class="severity low">Низкий</span>
+          <span class="finding-area">Мониторинг</span>
+        </div>
+        <dl>
+          <div><dt>Находка</dt><dd>Только проверка доступности. Нет алертов по диску, памяти, воркерам PHP-FPM и сроку сертификата.</dd></div>
+          <div><dt>Почему важно</dt><dd>Первый признак полного диска — 500-я ошибка у клиента. Тогда разговор уже про простой, а не про правило на двадцать строк.</dd></div>
+          <div><dt>Решение</dt><dd>Добавить проверки диска, памяти, PHP-FPM, TLS и возраста бэкапов с одним каналом алертов, который человек реально читает.</dd></div>
+          <div><dt>Трудозатраты</dt><dd>2 часа</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="doc-section page-break">
+      <h2>Что я бы делал, по порядку</h2>
+      <ul class="prio">
+        <li><span>На этой неделе</span>Находки 03, 05, 06. Проверенный бэкап, никаких призрачных администраторов, сертификат, который продлевается сам. Ничто из этого не зависит от миграции.</li>
+        <li><span>В этом месяце</span>Находки 01, 02, 04 — вместе и в этом порядке. Дату миграции задают два расширения, а не ядро.</li>
+        <li><span>Следующий квартал</span>Находки 07, 08. Патчи и мониторинг — в ежемесячную рутину, а не отдельным проектом.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Стоимость</h2>
+      <div class="cost-box">
+        <p><span>Находки 03, 05, 06 — на этой неделе</span><strong>€150 фиксировано</strong></p>
+        <p><span>Находки 01, 02, 04 — миграция включена</span><strong>€420 фиксировано</strong></p>
+        <p><span>Находки 07, 08 — пакет, 8 часов</span><strong>€300 / месяц</strong></p>
+        <p><span>Сам аудит</span><strong>Бесплатно</strong></p>
+      </div>
+      <p>Цены без налогов, счёт в евро или оплата в USDT. Миграция — одна фиксированная сумма: если займёт больше, это моя проблема, а не change request.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Чего в аудите нет</h2>
+      <p>Это не обзор контента и SEO, не критика дизайна, не проверка аналитики и не юридическое заключение по GDPR. Он не охватывает сторонние интеграции, платёжные провайдеры и маркетинговый стек клиента. Это технический обзор сайта и сервера, на котором он работает: чтение конфигурации и логов, изменений я не вносил, ничего не устанавливал.</p>
+    </section>
+
+    <div class="doc-foot">
+      <span>Образец документа · обезличен · подготовлен 30 октября 2026</span>
+      <span>Владимир — Joomla и Linux/VPS · webmaster@yarko-pro.ru</span>
+    </div>
+
+  </div>
+
+  <div class="doc-actions no-print">
+    <a class="btn" href="assets/audit-sample-ru.pdf">Скачать в PDF <span class="arrow" aria-hidden="true">↓</span></a>
+    <a class="btn btn-ghost" href="mailto:webmaster@yarko-pro.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%B0&amp;body=%D0%A1%D0%B0%D0%B9%D1%82%3A%20%0D%0A%D0%A7%D1%82%D0%BE%20%D0%BD%D0%B5%20%D1%82%D0%B0%D0%BA%3A%20%0D%0A%D0%A7%D1%82%D0%BE%20%D1%83%D0%B6%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BE%D0%B2%D0%B0%D0%BB%D0%B8%3A%20%0D%0A%D0%98%D0%BC%D1%8F%3A%20">Запросить аудит для своего сайта</a>
+  </div>
+</main>
+
+<footer class="site-footer no-print">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span>Владимир — Joomla и Linux/VPS · UTC+3</span>
+      <span><a href="ru.html">Главная</a> · <a href="mailto:webmaster@yarko-pro.ru">webmaster@yarko-pro.ru</a></span>
+      <span>© 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
